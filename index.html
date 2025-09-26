@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garba Night Poll! 🎉</title>
+    <style>
+        /* --- Basic Styling --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            /* Background Image Added Here */
+            background-image:url('GP.jpg');/* <<<--- REPLACE THIS WITH YOUR IMAGE URL */
+            background-size: cover; /* Ensures the image covers the entire background */
+            background-position: center center; /* Centers the image */
+            background-repeat: no-repeat; /* Prevents the image from repeating */
+            background-attachment: fixed; /* Keeps the background fixed when scrolling */
+            
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white for content */
+            padding: 25px 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* Slightly stronger shadow for contrast */
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* --- Headings & Text --- */
+        h1 {
+            color: #c82c5a;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #f09;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* --- Member List --- */
+        .member-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two columns */
+            gap: 10px;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .member-list li {
+            background-color: #fce4ec;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        /* --- Poll Section --- */
+        .poll-options, .form-fields {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch; /* Makes fields full width */
+            gap: 15px;
+            font-size: 1.2rem;
+            text-align: left;
+        }
+
+        .poll-options label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .poll-options input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            accent-color: #f09; /* Changes the checkmark color */
+        }
+        
+        /* --- Button --- */
+        .button {
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .button:hover {
+            background-color: #c2185b;
+            transform: translateY(-2px);
+        }
+
+        /* --- Suggestion Page Specifics --- */
+        #suggestion-page {
+            display: none; /* Hidden by default */
+        }
+
+        input[type="text"], textarea {
+            width: 95%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="poll-page">
+        <h1>Garba Night on Monday? 🕺💃</h1>
+        <h2>Our Awesome Group (14 Members)</h2>
+        <ul class="member-list">
+            <li>Kaushik</li>
+            <li>Koushal</li>
+            <li>Prakash</li>
+            <li>Prerna</li>
+            <li>Purvi</li>
+            <li>Muskan</li>
+            <li>Kushagra</li>
+            <li>Krishna pal</li>
+            <li>Parth</li>
+            <li>Yashika</li>
+            <li>Unnati</li>
+            <li>Krish</li>
+            <li>Palak(ye toh nhi jaa payegi)</li>
+            <li>Mahima(ye bhi nhi jaa payegi)</li>
+        </ul>
+        <h2>The Big Question:KHAA CHALEYYYY (response na deke cool naa baney response deke cool bane👀)💀</h2>
+        <div class="poll-options">
+            <label>
+                <input type="radio" name="vote" value="yes" required> ✅ CHALOO!
+            </label>
+            <label>
+                <input type="radio" name="vote" value="no"> ✅ CHALOOO!.
+            </label>
+            <label>
+                <input type="radio" name="vote" value="maybe"> UPAR WALE HEI OPTION HAI!
+            </label>
+        </div>
+        <button id="submitVoteBtn" class="button">Cast My Vote & Next</button>
+    </div>
+
+    <div class="container" id="suggestion-page">
+        <form action="https://formspree.io/f/mwprpglj" method="POST">
+            <h1>Great! btaoooo btaoo? 🤔</h1>
+            <p>Drop your suggestions for the venue, time, or anything else below.</p>
+            
+            <div class="form-fields">
+                <label>
+                    Your Name:
+                    <input type="text" name="name" placeholder="Enter your name here" required>
+                </label>
+
+                <label>
+                    Your Suggestion:
+                    <textarea name="suggestion" rows="5" placeholder="kahahaaaaaaaaa chaleyy......." required></textarea>
+                </label>
+            </div>
+            
+            <button type="submit" class="button">Send Suggestion</button>
+        </form>
+    </div>
+
+    <script>
+        // Get elements from the HTML
+        const pollPage = document.getElementById('poll-page');
+        const suggestionPage = document.getElementById('suggestion-page');
+        const submitVoteBtn = document.getElementById('submitVoteBtn');
+
+        // This script's only job is to switch between the two pages.
+        // Formspree handles the form submission automatically.
+        submitVoteBtn.addEventListener('click', () => {
+            const selectedOption = document.querySelector('input[name="vote"]:checked');
+
+            if (selectedOption) {
+                pollPage.style.display = 'none';
+                suggestionPage.style.display = 'block';
+            } else {
+                alert('option select karna padega mamauuu!');
+            }
+        });
+    </script>
+
+</body>
+</html>
